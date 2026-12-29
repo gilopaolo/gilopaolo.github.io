@@ -1,0 +1,126 @@
+/* ---------- basics: every page ---------- */
+
+body {
+  margin: 0;
+  background: white;
+  color: black;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+h1 { font-size: 22px; margin: 0 0 12px 0; }
+h2 { font-size: 16px; margin: 0 0 8px 0; }
+p  { margin: 0 0 12px 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+hr { border: 0; border-top: 1px solid black; margin: 14px 0; }
+
+a         { color: blue; }
+a:visited { color: purple; }
+
+iframe { width: 100%; border: 0; }
+
+
+/* ---------- the 4:3 frame ---------- */
+
+#frame {
+  width: min(96vw, 128vh);     /* as big as fits the window */
+  aspect-ratio: 4 / 3;
+  margin: 2vh auto;
+  display: grid;
+  border: 1px solid black;
+  box-sizing: border-box;
+}
+
+#frame > div {
+  padding: 14px;
+  overflow: auto;              /* scroll inside the box if it's too full */
+  border: 1px solid black;
+}
+
+
+/* ---------- home page: where each box goes ---------- */
+
+#frame {
+  grid-template-columns: 150px 2fr 3fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "menu portrait  news"
+    "menu listening album";
+}
+
+#menu      { grid-area: menu; }
+#portrait  { grid-area: portrait; }
+#album     { grid-area: album; }
+#news      { grid-area: news; }
+#listening { grid-area: listening; }
+
+/* a photo in "what's going on" fills the space left under the text */
+#news     { display: flex; flex-direction: column; }
+#news img { flex: 1 1 0; min-height: 100px; width: 100%; object-fit: contain; object-position: left top; }
+
+#portrait img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#album img    { width: 32%; float: left; margin: 0 14px 10px 0; }
+#album iframe { clear: both; display: block; }
+
+
+/* ---------- all the other pages ---------- */
+
+#frame.page {
+  grid-template-columns: 150px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "menu title"
+    "menu content";
+}
+
+/* pages with a jump list: music, photos, inspiration */
+#frame.withlist {
+  grid-template-columns: 150px 190px 1fr;
+  grid-template-areas:
+    "menu title title"
+    "menu list  content";
+}
+
+#title   { grid-area: title; }
+#list    { grid-area: list; }
+#content { grid-area: content; }
+
+#title h2 { font-size: 22px; margin: 0; }
+#title p  { margin: 6px 0 0 0; }
+#list li  { margin-bottom: 6px; }
+#list ul ul { padding: 6px 0 0 16px; }      /* items inside another item */
+
+h3 { font-size: 16px; margin: 0 0 8px 0; }
+h4 { font-size: 14px; margin: 0 0 8px 0; }
+
+#content p, #content ul { max-width: 650px; }      /* keeps lines easy to read */
+#content ul { list-style: disc; padding-left: 20px; margin-bottom: 12px; }
+#content li { margin-bottom: 6px; }
+#content ul.titles { list-style: none; padding-left: 0; margin-bottom: 20px; }
+#content hr { clear: both; }
+#content iframe { clear: both; display: block; margin-bottom: 8px; }
+
+.cover { width: 200px; float: left; margin: 0 14px 10px 0; }
+
+/* photos: two across */
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+figcaption { text-align: center; font-size: 12px; margin-top: 4px; }
+
+
+/* ---------- phones: one column, normal scrolling ---------- */
+
+@media (max-width: 700px) {
+  #frame {
+    display: block;
+    width: auto;
+    aspect-ratio: auto;
+    margin: 10px;
+  }
+  #menu li { display: inline; margin-right: 10px; }
+  #portrait img { height: 220px; }
+  #news img { flex: none; height: auto; }
+  .cover { width: 40%; }
+}
